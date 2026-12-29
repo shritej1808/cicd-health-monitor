@@ -4,8 +4,10 @@
   <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>CI/CD Health Monitor</title>
   <link rel="stylesheet" href="bento.css" />
-  <style>.spark{display:flex;align-items:flex-end;gap:2px;height:34px}.spark div{width:7px;border:1.5px solid #111;border-radius:3px}
-  .grade{font-size:26px;font-weight:800;width:44px;height:44px;border:2px solid #111;border-radius:12px;display:grid;place-items:center}</style>
+  <style>.spark{display:flex;align-items:flex-end;gap:2px;height:34px}.spark div{width:7px;border:1px solid rgba(18,19,26,.14);border-radius:3px}
+  .grade{font-size:26px;font-weight:800;width:44px;height:44px;border:1px solid rgba(18,19,26,.14);border-radius:12px;display:grid;place-items:center}</style>
+  <meta name="theme-color" content="#2563eb" />
+  <style>:root{--accent:#2563eb}</style>
 </head>
 <body>
 <main class="page">
@@ -30,6 +32,7 @@
   </section>
   <section class="card"><h2>Recent failures</h2><table><tbody id="fails"></tbody></table></section>
   <section class="card"><h2>Alerts</h2><div id="alerts"></div></section>
+  <footer class="foot"><span>CI/CD Health Monitor · built by <a href="https://github.com/shritej1808">Shritej KV</a></span><a href="https://github.com/shritej1808/cicd-health-monitor" target="_blank" rel="noopener">Source on GitHub →</a></footer>
 </main>
 <script src="app.js"></script>
 </body>

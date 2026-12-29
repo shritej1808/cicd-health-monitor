@@ -16,7 +16,7 @@ function spark(trend) {
 
 async function load() {
   try {
-    const [s, wf, fails, alerts, cfg] = await Promise.all([api("/api/summary"), api("/api/workflows"), api("/api/failures"), api("/api/alerts"), api("/api/config")]);
+    const [s, wf, fails, alerts, cfg] = await Promise.all([api("api/summary"), api("api/workflows"), api("api/failures"), api("api/alerts"), api("api/config")]);
     $("src").textContent = `source: ${cfg.source} · ${cfg.repos.length} repos`;
     $("rate").textContent = Math.round(s.successRate * 1000) / 10 + "%";
     $("p50").textContent = dur(s.medianDurationSeconds);
@@ -40,6 +40,6 @@ async function load() {
     $("err").textContent = "";
   } catch (e) { $("err").textContent = e.message; }
 }
-$("sync").onclick = () => api("/api/sync", { method: "POST" }).then((r) => { if (r.errors.length) $("err").textContent = r.errors.join("; "); load(); });
+$("sync").onclick = () => api("api/sync", { method: "POST" }).then((r) => { if (r.errors.length) $("err").textContent = r.errors.join("; "); load(); });
 load();
 setInterval(load, 60000);
