@@ -2,14 +2,14 @@ const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const dur = (s) => (s == null ? "–" : s >= 60 ? `${Math.floor(s / 60)}m ${s % 60}s` : `${s}s`);
 const mins = (m) => (m == null ? "–" : m >= 60 ? `${(m / 60).toFixed(1)}h` : `${Math.round(m)}m`);
-const GRADE = { A: "#b6f23c", B: "#b6f23c", C: "#ffc83d", D: "#ff5a4f", F: "#ff5a4f" };
+const GRADE = { A: "var(--ok)", B: "var(--ok)", C: "var(--warn)", D: "var(--bad)", F: "var(--bad)" };
 const api = (p, o) => fetch(p, o).then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.status))));
 
 function spark(trend) {
   const max = Math.max(1, ...trend.map((d) => d.success + d.failure));
   return `<div class="spark">${trend.map((d) => {
     const h = ((d.success + d.failure) / max) * 30 + 2;
-    const c = d.failure === 0 ? (d.success ? "#b6f23c" : "#eee") : d.success === 0 ? "#ff5a4f" : "#ffc83d";
+    const c = d.failure === 0 ? (d.success ? "var(--ok)" : "var(--line)") : d.success === 0 ? "var(--bad)" : "var(--warn)";
     return `<div title="${d.day}: ${d.success} ok, ${d.failure} failed" style="height:${h}px;background:${c}"></div>`;
   }).join("")}</div>`;
 }
