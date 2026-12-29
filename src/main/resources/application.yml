@@ -1,0 +1,21 @@
+spring:
+  application.name: cicd-health-monitor
+  datasource:
+    url: ${DB_URL:jdbc:h2:file:./data/cihealth;AUTO_SERVER=TRUE}
+    username: ${DB_USER:sa}
+    password: ${DB_PASSWORD:}
+  jpa:
+    hibernate.ddl-auto: update
+    open-in-view: false
+monitor:
+  # demo = synthetic runs (no token needed); github = GitHub Actions REST API
+  source: ${MONITOR_SOURCE:demo}
+  repos: ${MONITOR_REPOS:shritej1808/cloud-cost-guardrail,shritej1808/dr-drill-simulator,shritej1808/bank-microservices-platform}
+  github:
+    token: ${GITHUB_TOKEN:}            # fine-grained, read-only "Actions" permission is enough; optional for public repos (60 req/h)
+    api-url: ${GITHUB_API_URL:https://api.github.com}
+  sync-days: 30
+  sync-interval-ms: ${MONITOR_SYNC_MS:600000}
+  red-alert-hours: ${MONITOR_RED_ALERT_HOURS:2}   # alert when a default-branch workflow stays red this long
+  webhook-url: ${MONITOR_WEBHOOK_URL:}
+management.endpoints.web.exposure.include: health,info

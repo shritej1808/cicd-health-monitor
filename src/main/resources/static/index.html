@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CI/CD Health Monitor</title>
+  <link rel="stylesheet" href="bento.css" />
+  <style>.spark{display:flex;align-items:flex-end;gap:2px;height:34px}.spark div{width:7px;border:1.5px solid #111;border-radius:3px}
+  .grade{font-size:26px;font-weight:800;width:44px;height:44px;border:2px solid #111;border-radius:12px;display:grid;place-items:center}</style>
+</head>
+<body>
+<main class="page">
+  <header class="top">
+    <div class="brand"><span class="logo"><i></i><i></i><i></i><i></i></span> CI/CD Health Monitor</div>
+    <div class="row"><span class="chip" id="src"></span><button class="pill dark" id="sync">Sync now</button></div>
+  </header>
+  <h1>Is your pipeline <span class="accent">healthy?</span></h1>
+  <p class="sub">Success rate, build times, time to fix and flaky commits for every GitHub Actions workflow, with an alert when main stays red.</p>
+  <p id="err" class="err"></p>
+  <section class="bento">
+    <div class="tile lime"><span class="label">Success rate</span><strong id="rate">–</strong></div>
+    <div class="tile blue"><span class="label">Median build</span><strong id="p50">–</strong></div>
+    <div class="tile yellow"><span class="label">MTTR</span><strong id="mttr">–</strong></div>
+    <div class="tile lavender"><span class="label">Flaky commits</span><strong id="flaky">–</strong></div>
+    <div class="tile red wide"><span class="label">Red on main right now</span><strong id="red">–</strong></div>
+    <div class="tile white wide"><span class="label">Runs analysed (30d)</span><strong id="runs">–</strong><small id="last"></small></div>
+  </section>
+  <section class="card">
+    <h2>Workflows (worst first)</h2>
+    <table><thead><tr><th></th><th>Workflow</th><th class="r">Success</th><th class="r">p50 / p95</th><th class="r">MTTR</th><th class="r">Flaky</th><th>Status</th><th>Last 14 days</th></tr></thead><tbody id="wf"></tbody></table>
+  </section>
+  <section class="card"><h2>Recent failures</h2><table><tbody id="fails"></tbody></table></section>
+  <section class="card"><h2>Alerts</h2><div id="alerts"></div></section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
